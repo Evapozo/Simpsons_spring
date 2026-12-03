@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Personajes de Springfield</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+
+<h1>Personajes de Springfield</h1>
+
+<form th:action="@{/personajes}" th:object="${filtro}" method="get">
+
+    <fieldset>
+        <legend>Filtrar</legend>
+
+        <!-- Filtro por lugar -->
+        <label>Lugar
+            <select th:field="*{lugar}">
+                <option value="">— Todos —</option>
+                <option th:each="l : ${lugares}"
+                        th:value="${l}"
+                        th:text="${l}">
+                </option>
+            </select>
+        </label>
+
+        <!-- Filtro por ocupación -->
+        <label>Ocupación
+            <select th:field="*{ocupacion}">
+                <option value="">— Todos —</option>
+                <option th:each="o : ${ocupaciones}"
+                        th:value="${o}"
+                        th:text="${o}">
+                </option>
+            </select>
+        </label>
+
+        <!-- Filtro por edad máxima -->
+        <label>Edad máxima
+            <input type="number" th:field="*{edadMax}" min="0" max="120">
+        </label>
+        <p class="error" th:if="${#fields.hasErrors('edadMax')}"
+           th:errors="*{edadMax}"></p>
+
+    </fieldset>
+
+    <fieldset>
+        <legend>Ordenar</legend>
+
+        <!-- Ordenación -->
+        <label>Ordenar por
+            <select th:field="*{ordenarPor}">
+                <option value="nombre">Nombre</option>
+                <option value="apellido">Apellido</option>
+                <option value="edad">Edad</option>
+                <option value="lugar">Lugar</option>
+            </select>
+        </label>
+        <p class="error" th:if="${#fields.hasErrors('ordenarPor')}"
+           th:errors="*{ordenarPor}"></p>
+
+        <!-- Orden descendente -->
+        <label class="check">
+            <input type="checkbox" th:field="*{descendente}">
+            Descendente
+        </label>
+
+        <!-- Solo familia Simpson -->
+        <label class="check">
+            <input type="checkbox" th:field="*{soloFamilia}">
+            Solo familia Simpson
+        </label>
+
+        <!-- Límite de resultados -->
+        <label>Mostrar como máximo
+            <input type="number" th:field="*{limite}" min="1" max="50">
+        </label>
+        <p class="error" th:if="${#fields.hasErrors('limite')}"
+           th:errors="*{limite}"></p>
+
+    </fieldset>
+
+    <button type="submit">Buscar</button>
+    <a th:href="@{/personajes}">Limpiar filtros</a>
+
+</form>
+
+<!-- Resultados: solo se muestran si no hay errores -->
+<div th:if="${!hayErrores}">
+
+    <p class="resumen">
+        <strong th:text="${numeroResultados}">0</strong>
+        personajes encontrados
+    </p>
+
+    <!-- Mensaje cuando no hay resultados -->
+    <p th:if="${#lists.isEmpty(personajes)}">
+        No hay personajes con esos filtros
+    </p>
+
+    <!-- Tabla de personajes -->
+    <table th:if="${!#lists.isEmpty(personajes)}">
+
+        <thead>
+        <tr>
+            <th>Nombre</th>
+            <th>Edad</th>
+            <th>Ocupación</th>
+            <th>Lugar</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="p : ${personajes}"
+            th:classappend="${p.esMenor()} ? 'menor' : ''">
+
+            <td th:text="${p.nombreCompleto()}"></td>
+            <td th:text="${p.edad()}"></td>
+            <td th:text="${p.ocupacion()}"></td>
+            <td th:text="${p.lugar()}"></td>
+
+        </tr>
+        </tbody>
+
+    </table>
+
+</div>
+
+</body>
+</html>
