@@ -8,7 +8,10 @@ package es.daw.simpsons_spring.model;
  * @param ocupacion
  * @param lugar
  * @param principal
+<<<<<<< HEAD
  * se accede a los atributos sin getters ni setters; homer.nombre()
+=======
+>>>>>>> 21eaaaa0903ffad8b2bc0dbbe803a00fe1f9c575
  */
 public record Personaje(
         String nombre,
@@ -22,6 +25,7 @@ public record Personaje(
     // Opcional, puedo tener método propios
 
     public String nombreCompleto() {
+<<<<<<< HEAD
 
         return apellido.isBlank()
                 ? nombre : nombre + " " + apellido;
@@ -29,6 +33,12 @@ public record Personaje(
 
     public boolean esMenor(){
 
+=======
+        return apellido.isBlank() ? nombre : nombre +" "+apellido;
+    }
+
+    public boolean esMenor(){
+>>>>>>> 21eaaaa0903ffad8b2bc0dbbe803a00fe1f9c575
         return edad < 18;
     }
 

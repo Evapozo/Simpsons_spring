@@ -43,7 +43,10 @@ public class PersonajeRepository {
     );
 
     public List<Personaje> findAll() {
+<<<<<<< HEAD
 
+=======
+>>>>>>> 21eaaaa0903ffad8b2bc0dbbe803a00fe1f9c575
         return PERSONAJES;
     }
 }
